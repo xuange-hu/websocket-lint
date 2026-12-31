@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "websocket-lint"
+version = "0.1.0"
+description = "Audit WebSocket server configs for missing origin validation, unbounded message size, missing auth and missing heartbeat/ping-pong."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "xuange-hu", email = "2149394574@qq.com" }]
+keywords = ["websocket", "security", "audit", "origin", "heartbeat"]
+
+[project.scripts]
+websocket-lint = "websocket_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
